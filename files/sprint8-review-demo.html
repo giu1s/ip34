@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Sprint 8 Review</title><style>
+@page{size:1280px 720px;margin:0}*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#1a1a2e}
+section{width:1280px;height:720px;padding:70px 90px;position:relative;page-break-after:always;overflow:hidden;background:#fff;display:flex;flex-direction:column;justify-content:center}
+.tag{font-size:18px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#2f4fb0;margin-bottom:14px}
+h1{font-size:84px;margin:0 0 16px;line-height:1.05}h2{font-size:52px;margin:0 0 30px;line-height:1.15}h3{margin:0 0 8px;font-size:24px}
+.lead{font-size:32px;color:#444;margin:0}.meta{font-size:20px;color:#666;margin-top:40px}.sub{font-size:22px;color:#555;max-width:980px;line-height:1.45;margin-top:28px}
+.title,.divider{background:#2f4fb0;color:#fff}.title .tag,.divider .tag{color:#c9d6ff}.title .lead,.divider .lead{color:#e4eaff}.title .meta{color:#c9d6ff}
+.ft{position:absolute;left:90px;right:90px;bottom:28px;display:flex;justify-content:space-between;font-size:14px;color:#999}
+.title .ft,.divider .ft{display:none}
+.ag{border-collapse:collapse;font-size:28px;width:100%}.ag td{padding:14px 10px;border-bottom:1px solid #e3e3ee}.ag td:first-child{font-weight:600}.ag td:nth-child(2){color:#555}.ag td:last-child{text-align:right;color:#2f4fb0;font-weight:600}
+.goal{font-size:44px;font-weight:700;line-height:1.25;border-left:8px solid #2f4fb0;padding-left:28px;max-width:1000px}
+.status{display:inline-block;margin-top:34px;font-size:26px;font-weight:700;padding:10px 22px;border-radius:30px;width:fit-content}.ok{background:#dff5e4;color:#1d6b32}
+.demo{background:#faf9f5}.demo .who{position:absolute;top:50px;right:90px;background:#f1ecff;color:#4a35a8;font-weight:700;font-size:22px;padding:8px 20px;border-radius:30px}
+.live{margin-top:20px;border:2px dashed #b9c2f0;border-radius:16px;height:260px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#8a95c9;background:#fff}
+.ph .who,.ph h2{opacity:.55}
+ul.big{font-size:34px;line-height:1.5;padding-left:36px;margin:0}ul.big li{margin-bottom:12px}
+.stats{display:flex;gap:30px;margin-top:40px}.stats div{background:#eef2ff;border-radius:16px;padding:20px 34px;font-size:22px;color:#444}.stats b{display:block;font-size:56px;color:#2f4fb0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{background:#faf9f5;border:1px solid #d9d6ee;border-radius:14px;padding:22px 24px}.card p{font-size:17px;line-height:1.45;margin:0;color:#444}.us{font-size:13px;font-weight:700;color:#4a35a8;background:#f1ecff;padding:3px 10px;border-radius:12px;display:inline-block;margin-bottom:10px}
+.flow{display:flex;align-items:center;gap:18px}.box{background:#eef2ff;border:1.5px solid #b9c2f0;border-radius:14px;padding:26px 24px;font-size:26px;font-weight:700;text-align:center;flex:1}.box small{display:block;font-size:16px;font-weight:400;color:#555;margin-top:8px}.box.hl{background:#2f4fb0;color:#fff;border-color:#2f4fb0}.box.hl small{color:#dbe3ff}.arr{font-size:40px;color:#2f4fb0}
+.dl{font-size:32px;margin-bottom:10px}.live.sm{height:120px;margin-top:14px}.demo.ph .tag{}</style></head><body><section class="title"><div class="tag">Sprint Review &amp; Demo</div><h1>Customs Support</h1>
+<p class="lead">Sprint 8 review and Sprint 9 preview</p>
+<p class="meta">Sprint 8: 29.09 – 19.10.2026 &nbsp;·&nbsp; with CLAG (Patrick Cali, Fabian Rabe)</p><div class="ft"><span>Customs Support · Sprint 8 Review</span><span class="pn">1</span></div></section><section class=""><h2>Agenda</h2><table class="ag">
+<tr><td>Intro</td><td>Marcel (SM)</td><td>2 min</td></tr>
+<tr><td>Sprint goal</td><td>Giulia (PO)</td><td>5 min</td></tr>
+<tr><td>Demo of Done</td><td>Team</td><td>15 – 20 min</td></tr>
+<tr><td>Not done / carry-over</td><td>PO</td><td>1 min</td></tr>
+<tr><td>Next sprint (Sprint 9)</td><td>PO / SM</td><td>4 min</td></tr>
+<tr><td>CLAG feedback</td><td>Patrick / Fabian</td><td>15 min</td></tr>
+<tr><td>Next steps</td><td>All</td><td></td></tr></table><div class="ft"><span>Customs Support · Sprint 8 Review</span><span class="pn">2</span></div></section><section class=""><div class="tag">Sprint 8</div><h2>Sprint goal</h2>
+<div class="goal">Validation &amp; Normalization Pipeline, Full Field Coverage, and First Customs Rules</div>
+<div class="status ok">Outcome: achieved</div>
+<p class="sub">Release goal Beta 2: enhance administrative controls and role permissions (superUser), and establish the customs data validation foundation.</p><div class="ft"><span>Customs Support · Sprint 8 Review</span><span class="pn">3</span></div></section><section class="divider"><div class="tag">Part 1</div><h1>Demo of Done</h1><p class="lead">What we finished in Sprint 8</p><div class="ft"><span>Customs Support · Sprint 8 Review</span><span class="pn">4</span></div></section><section class="demo"><div class="who">Jérôme Viel</div><div class="tag">Demo 1</div><h2>Template to productive workflow</h2>
+<ul class="big dl"><li>x/y tolerance in the template</li><li>From template directly into the productive workflow</li><li>CSV export with warnings</li></ul>
+<div class="live sm">Live demo</div><div class="ft"><span>Customs Support · Sprint 8 Review</span><span class="pn">5</span></div></section><section class="demo"><div class="who">Marcel Ruch</div><div class="tag">Demo 2</div><h2>Template creation and management</h2><ul class="big dl"><li>Deletion warning confirmation dialog</li><li>Non-blocking validation warnings during template creation</li><li>Template status tracking &amp; lifecycle</li></ul><div class="live sm">Live demo</div><div class="ft"><span>Customs Support · Sprint 8 Review</span><span class="pn">6</span></div></section><section class="demo"><div class="who">Raphael Amhof &amp; Samuel Will</div><div class="tag">Demo 3</div><h2>Validation, normalization and field coverage</h2>
+<ul class="big dl"><li>Validation &amp; normalization pipeline</li><li><b>Samuel:</b> 6-digit tariff number padded to 8 digits</li><li><b>Raphael:</b> All fields added to template creation</li></ul>
+<div class="live sm">Live demo</div><div class="ft"><span>Customs Support · Sprint 8 Review</span><span class="pn">7</span></div></section><section class=""><div class="tag">Sprint 8</div><h2>Not done / carry-over</h2>
+<ul class="big"><li>Validation for all fields</li></ul><div class="ft"><span>Customs Support · Sprint 8 Review</span><span class="pn">8</span></div></section><section class="divider"><div class="tag">Part 2</div><h1>Next sprint</h1><p class="lead">Sprint 9: 20.10 – 09.11.2026</p><div class="ft"><span>Customs Support · Sprint 8 Review</span><span class="pn">9</span></div></section><section class=""><div class="tag">Sprint 9</div><h2>Sprint goal</h2>
+<div class="goal">Customs Rules (Preference, Procedure Code, Currency, Discount &amp; Freight) and Beta 3 Release</div>
+<div class="stats"><div><b>12</b>tickets</div><div><b>31</b>story points</div><div><b>3</b>weeks</div></div>
+<p class="sub">Release goal Beta 3: handle edge cases and manual changes of data. Customs rules per line item, manual correction in the review, session-level values before download.</p><div class="ft"><span>Customs Support · Sprint 8 Review</span><span class="pn">10</span></div></section><section class=""><div class="tag">Sprint 9</div><h2>What is coming</h2><div class="cards">
+<div class="card"><span class="us">US-3.4</span><h3>Preference code</h3><p>Determined per line item from a marker in the invoice. You define the marker in the template. Unclear markers are flagged and can be set manually.</p></div>
+<div class="card"><span class="us">US-3.6</span><h3>Procedure code</h3><p>You select it once per invoice before the download (4000, 4200). It is written to every line item.</p></div>
+<div class="card"><span class="us">US-3.7</span><h3>Freight</h3><p>Total freight and additional costs are distributed by weight, or by goods value if no weight is available.</p></div>
+<div class="card"><span class="us">US-3.8</span><h3>Discount</h3><p>Percentage or amount, distributed by goods value and always applied before the freight.</p></div>
+<div class="card"><span class="us">US-3.9</span><h3>Currency</h3><p>Set the "Währung" label in the template. The currency is extracted once, you confirm it before the download, and it is written to every line item.</p></div>
+<div class="card"><span class="us">Template</span><h3>Extraction below table</h3><p>Define fields that sit after the line item table and extract their values.</p></div>
+</div><div class="ft"><span>Customs Support · Sprint 8 Review</span><span class="pn">11</span></div></section><section class=""><div class="tag">Sprint 9</div><h2>Order of calculation</h2>
+<div class="flow"><div class="box">Goods value<small>per line item</small></div><div class="arr">→</div>
+<div class="box">1. Discount<small>by goods value</small></div><div class="arr">→</div>
+<div class="box">2. Freight<small>by weight, fallback goods value</small></div><div class="arr">→</div>
+<div class="box hl">Declaration value<small>per line item in the CSV</small></div></div>
+<p class="sub">The order discount → freight always applies, regardless of the order in which the values are entered. Freight is allocated on the net goods value after discount.</p><div class="ft"><span>Customs Support · Sprint 8 Review</span><span class="pn">12</span></div></section><section class="divider"><div class="tag">Part 3</div><h1>CLAG feedback</h1><p class="lead">Patrick Cali · Fabian Rabe</p><div class="ft"><span>Customs Support · Sprint 8 Review</span><span class="pn">13</span></div></section><section class=""><div class="tag">CLAG</div><h2>Feedback &amp; questions</h2>
+<ul class="big"><li>What works well in the current version?</li><li>What is missing or unclear for daily use?</li><li>Do the Sprint 9 rules (preference, procedure code, freight, discount, currency) match your process?</li><li>What is most important for the Final Release?</li></ul><div class="ft"><span>Customs Support · Sprint 8 Review</span><span class="pn">14</span></div></section><section class=""><div class="tag">Wrap-up</div><h2>Next steps</h2>
+<ul class="big"><li>Sprint 9 starts 20.10.2026</li><li>Beta 3 release on 09.11.2026</li><li>Add CLAG feedback to the backlog</li></ul><div class="ft"><span>Customs Support · Sprint 8 Review</span><span class="pn">15</span></div></section></body></html>

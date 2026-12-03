@@ -1,0 +1,581 @@
+<title>Beta 1 Testing Brief</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+
+<style>
+  :root {
+    --color-primary: #252525;
+    --color-primary-hover: #1a1a1a;
+    --color-on-primary: #ffffff;
+    --color-bg: #ffffff;
+    --color-surface: #f7f7f7;
+    --color-border: #e0e0e0;
+    --color-text: #252525;
+    --color-text-muted: #757575;
+    --color-panel-dark: #252525;
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --color-primary: #f0f0f0;
+      --color-primary-hover: #ffffff;
+      --color-on-primary: #252525;
+      --color-bg: #141414;
+      --color-surface: #1e1e1e;
+      --color-border: #2e2e2e;
+      --color-text: #f0f0f0;
+      --color-text-muted: #909090;
+      --color-panel-dark: #1a1a1a;
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --color-primary: #f0f0f0;
+    --color-primary-hover: #ffffff;
+    --color-on-primary: #252525;
+    --color-bg: #141414;
+    --color-surface: #1e1e1e;
+    --color-border: #2e2e2e;
+    --color-text: #f0f0f0;
+    --color-text-muted: #909090;
+    --color-panel-dark: #1a1a1a;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  @media print {
+    body { padding-block: 24px; padding-inline: 32px; margin: 0; }
+    .page { gap: 20px; }
+    .footer-grid { break-inside: avoid; }
+    .scenario { break-inside: avoid; }
+    .card { break-inside: avoid; }
+    .form-link { border: 1px solid #252525; }
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--color-bg);
+    color: var(--color-text);
+    margin: 0;
+    padding-block: 48px;
+    padding-inline: 24px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  /* header */
+  .header {
+    background: var(--color-panel-dark);
+    color: #fff;
+    border-radius: 4px;
+    padding: 32px 28px;
+  }
+
+  .header .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    opacity: .5;
+    margin-bottom: 10px;
+  }
+
+  .header h1 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .header p {
+    margin: 0;
+    opacity: .75;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* cards */
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 24px 28px;
+  }
+
+  .card h2 {
+    margin: 0 0 16px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  /* checklist */
+  .checklist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .check-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 2px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  /* access steps */
+  .access-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: step;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .access-steps li {
+    counter-increment: step;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+  }
+
+  .access-steps li::before {
+    content: counter(step);
+    width: 22px;
+    height: 22px;
+    border-radius: 2px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .url {
+    font-family: var(--mono);
+    font-size: 13px;
+    background: var(--color-border);
+    color: var(--color-text);
+    padding: 2px 7px;
+    border-radius: 2px;
+  }
+
+  /* scenarios */
+  .scenario {
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .scenario + .scenario { margin-top: 12px; }
+
+  .scenario-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .scenario-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+    padding: 2px 7px;
+    border-radius: 2px;
+    flex-shrink: 0;
+    letter-spacing: .04em;
+  }
+
+  .scenario-header h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .scenario-body {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: var(--color-bg);
+  }
+
+  .scenario-goal {
+    font-size: 14px;
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  .scenario-section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: 8px;
+  }
+
+  .steps-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: s;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .steps-list li {
+    counter-increment: s;
+    display: flex;
+    gap: 10px;
+    font-size: 14px;
+    align-items: flex-start;
+  }
+
+  .steps-list li::before {
+    content: counter(s) ".";
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+    margin-top: 2px;
+    min-width: 16px;
+  }
+
+  .want-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .want-list li {
+    font-size: 14px;
+    color: var(--color-text-muted);
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .want-list li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--color-text-muted);
+    font-size: 12px;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--color-border);
+  }
+
+  /* note */
+  .note {
+    background: var(--color-surface);
+    border-left: 3px solid var(--color-primary);
+    border-radius: 0 2px 2px 0;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--color-text-muted);
+  }
+
+  /* footer grid */
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 500px) {
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+
+  .footer-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 20px 22px;
+  }
+
+  .footer-card h2 {
+    margin: 0 0 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .footer-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+  }
+
+  .footer-card a {
+    color: var(--color-text);
+    text-decoration: underline;
+    word-break: break-all;
+  }
+
+  .form-link,
+  .footer-card a.form-link {
+    display: inline-block;
+    margin-top: 12px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 9px 16px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background .15s;
+  }
+
+  .form-link:hover,
+  .footer-card a.form-link:hover {
+    background: var(--color-primary-hover);
+    color: var(--color-on-primary);
+    text-decoration: none;
+  }
+</style>
+
+<div class="page">
+
+  <div class="header">
+    <div class="eyebrow">CustomsSupport · CLAG User Testing · Session 1</div>
+    <h1>Beta 1 Testing Brief</h1>
+    <p>Work through the 5 scenarios below using your own invoice documents. Your feedback directly shapes what gets fixed before the next release.</p>
+  </div>
+
+  <!-- before you start -->
+  <div class="card">
+    <h2>Before you start</h2>
+    <ul class="checklist">
+      <li><span class="check-icon">✓</span><span>Open <strong>Chrome, Firefox, or Edge</strong> (latest version)</span></li>
+      <li><span class="check-icon">✓</span><span>Have <strong>one or more invoice PDFs</strong> from your day-to-day work ready to upload</span></li>
+    </ul>
+  </div>
+
+  <!-- access -->
+  <div class="card">
+    <h2>How to access</h2>
+    <ol class="access-steps">
+      <li>Open Chrome, Firefox, or Edge</li>
+      <li>Go to <span class="url">https://192.168.30.10</span></li>
+      <li>You'll land on the main dashboard — you're ready to go</li>
+    </ol>
+  </div>
+
+  <!-- instructions -->
+  <div class="card">
+    <h2>How to run the scenarios</h2>
+    <p style="font-size:14px;margin:0">Work through each scenario in order using your own documents. Try to complete them on your own — if you get stuck, note where and move on without asking for help. That friction is exactly what we need to find. After each scenario, fill in the feedback form.</p>
+  </div>
+
+  <!-- scenarios -->
+  <div>
+
+    <div class="scenario">
+      <div class="scenario-header">
+        <span class="scenario-num">01</span>
+        <h3>Template Creation</h3>
+      </div>
+      <div class="scenario-body">
+        <p class="scenario-goal">Create a template with visual field mapping.</p>
+        <div>
+          <div class="scenario-section-label">Steps</div>
+          <ol class="steps-list">
+            <li>Go to <strong>Templates → Create New</strong></li>
+            <li>Upload a sample invoice to use as the base</li>
+            <li>Map at least 3 fields visually</li>
+            <li>Save the template</li>
+          </ol>
+        </div>
+        <div class="divider"></div>
+        <div>
+          <div class="scenario-section-label">What we want to know</div>
+          <ul class="want-list">
+            <li>Was the visual field mapping intuitive?</li>
+            <li>Did it feel faster or slower than you expected?</li>
+            <li>Anything that felt unclear or missing?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-header">
+        <span class="scenario-num">02</span>
+        <h3>PDF Invoice Upload</h3>
+      </div>
+      <div class="scenario-body">
+        <p class="scenario-goal">Upload an invoice PDF and confirm it's accepted by the system.</p>
+        <div>
+          <div class="scenario-section-label">Steps</div>
+          <ol class="steps-list">
+            <li>Go to <strong>Documents → Upload</strong></li>
+            <li>Upload one of your invoice PDFs</li>
+            <li>Wait for the upload to complete</li>
+          </ol>
+        </div>
+        <div class="divider"></div>
+        <div>
+          <div class="scenario-section-label">What we want to know</div>
+          <ul class="want-list">
+            <li>Was the upload process clear and fast?</li>
+            <li>Did you get useful feedback while it was processing?</li>
+            <li>Any errors or unexpected behaviour?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-header">
+        <span class="scenario-num">03</span>
+        <h3>Automated Data Extraction</h3>
+      </div>
+      <div class="scenario-body">
+        <p class="scenario-goal">Verify that the data extracted from your invoice is correct.</p>
+        <div>
+          <div class="scenario-section-label">Steps</div>
+          <ol class="steps-list">
+            <li>Open the document you just uploaded</li>
+            <li>Review the extracted fields (amounts, dates, line items, etc.)</li>
+            <li>Check whether the extracted values match what's in the original PDF</li>
+          </ol>
+        </div>
+        <div class="divider"></div>
+        <div>
+          <div class="scenario-section-label">What we want to know</div>
+          <ul class="want-list">
+            <li>How accurate was the extraction?</li>
+            <li>Were any important fields missing or wrong?</li>
+            <li>Was it easy to see what was extracted and what wasn't?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-header">
+        <span class="scenario-num">04</span>
+        <h3>Data Review, Validation &amp; Inline Editing</h3>
+      </div>
+      <div class="scenario-body">
+        <p class="scenario-goal">Review the extracted data, fix any errors, and validate the document.</p>
+        <div>
+          <div class="scenario-section-label">Steps</div>
+          <ol class="steps-list">
+            <li>Open an extracted document</li>
+            <li>Review any validation errors or flags</li>
+            <li>Edit fields directly in the interface to correct them</li>
+            <li>Mark the document as validated</li>
+          </ol>
+        </div>
+        <div class="divider"></div>
+        <div>
+          <div class="scenario-section-label">What we want to know</div>
+          <ul class="want-list">
+            <li>Was it easy to spot what needed fixing?</li>
+            <li>Was inline editing intuitive?</li>
+            <li>Did the validation feedback make sense?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <div class="scenario-header">
+        <span class="scenario-num">05</span>
+        <h3>SCOPE CSV Export</h3>
+      </div>
+      <div class="scenario-body">
+        <p class="scenario-goal">Export a validated document as a CSV and verify the output.</p>
+        <div>
+          <div class="scenario-section-label">Steps</div>
+          <ol class="steps-list">
+            <li>Open a validated document</li>
+            <li>Export it using <strong>Export → SCOPE CSV</strong></li>
+            <li>Download the file and open it</li>
+            <li>Check that the data matches what you reviewed in the system</li>
+          </ol>
+        </div>
+        <div class="divider"></div>
+        <div>
+          <div class="scenario-section-label">What we want to know</div>
+          <ul class="want-list">
+            <li>Was the export easy to find and trigger?</li>
+            <li>Did the CSV content look correct and complete?</li>
+            <li>Anything missing or formatted unexpectedly?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- footer -->
+  <div class="footer-grid">
+    <div class="footer-card">
+      <h2>Feedback form</h2>
+      <p>Fill in the form after each scenario. It takes about 10 minutes in total.</p>
+      <a class="form-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdtNTr8asZsW94F_MeX2Lff2D20XbseqLsAbLkMQRENJRr5FA/viewform?usp=dialog" target="_blank">Open feedback form →</a>
+    </div>
+    <div class="footer-card">
+      <h2>Contact</h2>
+      <p>Questions before or during the session:</p>
+      <p style="margin-top:8px"><strong>Giulia Ferraina</strong><br>
+      <a href="mailto:giulia.ferraina@students.fhnw.ch">giulia.ferraina@students.fhnw.ch</a></p>
+    </div>
+  </div>
+
+</div>

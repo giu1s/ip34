@@ -1,0 +1,1763 @@
+Public Sub DEKLARANTEN()
+    Dim Wert As String
+    Dim Mapping As Object
+    
+    ' Bildschirmaktualisierung und Berechnung optimieren
+    Application.ScreenUpdating = False
+    Application.Calculation = xlCalculationManual
+    
+    ' Wert aus A1 lesen
+    Wert = UCase(Trim(Range("A1").Value))
+    
+    ' Dictionary für Mapping
+    Set Mapping = CreateObject("Scripting.Dictionary")
+    Mapping.CompareMode = vbTextCompare
+    
+    ' Schlüsselwort ? Makro-Logik
+    Mapping.Add "SENDUNGSNUMMER", "BUEHLER"
+    Mapping.Add "TRANSPORTNR", "BUEHLER"
+    Mapping.Add "ITEM", "FERRUM_1_2"
+    Mapping.Add "RECHNUNGSNR.", "GOSSEN"
+    Mapping.Add "SEND NO", "KOMAX"
+    Mapping.Add "TARIFNUMMER", "MUELLERMARTINI"
+    Mapping.Add "AUFTRAG-NR.", "STADLER"
+    Mapping.Add "MASTER-AWB-NR.:", "STRAUMANN"
+    Mapping.Add "MWST-NR.", "LAND_SPEICHERN_STRAUMANN"
+    
+    
+    ' Prüfen, ob Wert existiert
+    If Not Mapping.Exists(Wert) Then
+        MsgBox "Kein Makro für '" & Wert & "' gefunden.", vbExclamation
+        GoTo Ende
+    End If
+    
+    ' Ausführen der passenden Logik
+    Select Case Mapping(Wert)
+        Case "BUEHLER"
+            Call BUEHLER
+        Case "FERRUM_1_2"
+            Call FERRUM_1_2
+        Case "KOMAX"
+            Call KOMAX
+        Case "GOSSEN"
+            Call GOSSEN
+        Case "MUELLERMARTINI"
+            Call MUELLERMARTINI
+        Case "STADLER"
+            Call STADLER
+        Case "STRAUMANN"
+            Call STRAUMANN
+        Case "LAND_SPEICHERN_STRAUMANN"
+            Call LAND_SPEICHERN_STRAUMANN
+        Case Else
+            MsgBox "Makro '" & Mapping(Wert) & "' ist noch nicht implementiert.", vbCritical
+    End Select
+    
+Ende:
+    ' Zurücksetzen
+    Application.Calculation = xlCalculationAutomatic
+    Application.ScreenUpdating = True
+End Sub
+
+Private Sub BUEHLER()
+    ' Code für BUEHLER
+ 
+Application.ScreenUpdating = False
+'
+' BUEHLER    Makro
+'
+
+ 'TABELLEN LÖSCHEN
+    Dim arrS() As Long, ii As Long
+    If Sheets.Count > 1 Then
+    ReDim arrS(2 To Sheets.Count)
+    For ii = 2 To Sheets.Count
+    arrS(ii) = ii
+    Next ii
+    Application.DisplayAlerts = False
+    Sheets(arrS).Delete
+    Application.DisplayAlerts = True
+    End If
+       
+
+' === 2. Spalte V: EU-LÄNDER ===
+        Dim laenderCodes As Variant
+    Dim code As Variant
+
+    ' Liste der EU-Ländercodes
+    laenderCodes = Array("BE", "BG", "DK", "DE", "EE", "FI", "FR", "GR", "IR", _
+                         "IT", "HR", "LT", "LI", "LU", "MT", "NL", "AT", "PL", _
+                         "PT", "RO", "SE", "SK", "SI", "ES", "CZ", "HU", "CY")
+
+    ' Durchlaufe jeden Code und ersetze ihn durch "EU"
+    With Columns("AG:AG")
+        For Each code In laenderCodes
+            .Replace What:=code, Replacement:="EU", LookAt:=xlWhole, _
+                     SearchOrder:=xlByRows, MatchCase:=False, _
+                     SearchFormat:=False, ReplaceFormat:=False
+        Next code
+    End With
+        
+' 300 UND 100
+    Range("AH2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Selection.Replace What:="", Replacement:="100", LookAt:=xlPart, _
+        SearchOrder:=xlByRows, MatchCase:=False, SearchFormat:=False, _
+        ReplaceFormat:=False, FormulaVersion:=xlReplaceFormula2
+    Range("AH2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Selection.Replace What:="X", Replacement:="300", LookAt:=xlPart, _
+        SearchOrder:=xlByRows, MatchCase:=False, SearchFormat:=False, _
+        ReplaceFormat:=False, FormulaVersion:=xlReplaceFormula2
+
+' Spalte AL hilfsweise füllen
+    Range("X2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AL2").Select
+    ActiveSheet.Paste
+
+'PRÄF CODE
+    Range("AL1").Select
+    ActiveCell.FormulaR1C1 = "CODE PREF"
+    Range("AL2").Select
+    Application.CutCopyMode = False
+    ActiveCell.FormulaR1C1 = "=IF(AND(RC[-5]=""CH"",RC[-4]=300),""N864"",IF(AND(RC[-5]=""EU"",RC[-4]=300),""U091"","" ""))"
+    Range("AL2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+
+' Spalte AM hilfsweise füllen
+    Range("X2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AM2").Select
+    ActiveSheet.Paste
+
+'EA NR
+    Range("AM1").Select
+    ActiveCell.FormulaR1C1 = "EA NR"
+    Range("AM2").Select
+    Application.CutCopyMode = False
+    ActiveCell.FormulaR1C1 = "=IF(RC[-5]=300, ""EA-NR. 0010"","" "")"
+    Range("AM2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte AN hilfsweise füllen
+    Range("X2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AN2").Select
+    ActiveSheet.Paste
+    
+'Präf-Land
+    Range("AN1").Select
+    ActiveCell.FormulaR1C1 = "Präf-Land"
+    Range("AN2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-2]="" "","" "",RC[-7])"
+    Range("AN2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte AO hilfsweise füllen
+    Range("X2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AO2").Select
+    ActiveSheet.Paste
+    
+'Urspr-Land
+    Range("AO1").Select
+    ActiveCell.FormulaR1C1 = "Urspr-Land"
+    Range("AO2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-3]="" "",RC[-8],"" "")"
+    Range("AO2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+ 'Spalte AP hilfsweise füllen
+    Range("X2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AP2").Select
+    ActiveSheet.Paste
+    
+'RG-NR PRÄF
+    Range("AP1").Select
+    ActiveCell.FormulaR1C1 = "RG-NR PRÄF"
+    Range("AP2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-1]="" "",RC[-20],"" "")"
+    Range("AP2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+
+' Spalte AQ hilfsweise füllen
+    Range("X2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AQ2").Select
+    ActiveSheet.Paste
+    
+' Heute_Präf
+    Range("AQ1").Select
+    ActiveCell.FormulaR1C1 = "Heute_Präf"
+    Range("AQ2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-2]="" "",TODAY(),"""")"
+    Selection.NumberFormat = "m/d/yyyy"
+    Range("AQ2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+
+' Spalte AR hilfsweise füllen
+    Range("X2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AR2").Select
+    ActiveSheet.Paste
+    
+'7HHF
+    Range("AR1").Select
+    ActiveCell.FormulaR1C1 = "7HHF"
+    Range("AR2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-2]="" "","" "",""7HHF"")"
+    Range("AR2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte AS hilfsweise füllen
+    Range("X2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AS2").Select
+    ActiveSheet.Paste
+    
+'OHNE
+    Range("AS1").Select
+    ActiveCell.FormulaR1C1 = "OHNE"
+    Range("AS2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-3]="" "","""",""OHNE"")"
+    Range("AS2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte AT hilfsweise füllen
+    Range("X2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AT2").Select
+    ActiveSheet.Paste
+
+' Heute
+    Range("AT1").Select
+    ActiveCell.FormulaR1C1 = "Heute"
+    Range("AT2").Select
+    ActiveCell.FormulaR1C1 = "=TODAY()"
+    Selection.NumberFormat = "m/d/yyyy"
+    Range("AT2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+        
+' Spalte AU hilfsweise füllen
+    Range("X2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AU2").Select
+    ActiveSheet.Paste
+    
+' TN
+    Range("AU1").Select
+    ActiveCell.FormulaR1C1 = "TN"
+    Range("AU2").Select
+    ActiveCell.FormulaR1C1 = "=LEFT(RC[-12],6)"
+    Range("AU2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+        
+'ÜBERSCHRIFT SPALTE BERECHNUNG
+    Range("AV1").Select
+    ActiveCell.FormulaR1C1 = "BERECHNUNG"
+    
+'ZUSATZKOSTEN EINGABE
+    Range("AV2").Select
+    Dim eingabe As String
+    eingabe = InputBox("SUMME FRACHT+ZUSATZKOSTEN")
+    Range("AV2").Value = eingabe
+    
+' KOMMA DURCH PUNKT
+    Range("AV2").Select
+    ActiveCell.Replace What:=",", Replacement:=".", LookAt:=xlPart, _
+        SearchOrder:=xlByRows, MatchCase:=False, SearchFormat:=False, _
+        ReplaceFormat:=False, FormulaVersion:=xlReplaceFormula2
+    Cells.Find(What:=",", After:=ActiveCell, LookIn:=xlFormulas2, LookAt:= _
+        xlPart, SearchOrder:=xlByRows, SearchDirection:=xlNext, MatchCase:=False _
+        , SearchFormat:=False).Activate
+
+'TOTAL BERECHNEN
+    Range("AV3").Select
+    ActiveCell.FormulaR1C1 = "=SUM(C[-12])"
+    
+' Spalte AW hilfsweise füllen
+    Range("X2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AW2").Select
+    ActiveSheet.Paste
+    
+' ZUSATZKOSTEN ANTEILIG
+    Range("AW1").Select
+    ActiveCell.FormulaR1C1 = "ZUSATZKOSTEN"
+    Range("AW2").Select
+    ActiveCell.FormulaR1C1 = "=SUM(RC[-13]/R3C48*R2C48)"
+    Range("AW2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    Selection.NumberFormat = "0.00"
+    
+' Spalte AX hilfsweise füllen
+    Range("X3").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AX3").Select
+    ActiveSheet.Paste
+    
+' PREISE MIT FRACHTKOSTEN
+    Range("AX1").Select
+    ActiveCell.FormulaR1C1 = "GESAMTKOSTEN"
+    Range("AX2").Select
+    Application.CutCopyMode = False
+    ActiveCell.FormulaR1C1 = "=RC[-13]+RC[-1]"
+    Range("AX2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+        
+
+    
+Application.ScreenUpdating = True
+End Sub
+
+
+
+
+Private Sub FERRUM_1_2()
+    ' Code für FERRUM_1_2
+'
+' FERRUM_1_2 Makro
+'
+    Dim inhalt As String
+    inhalt = Trim(Range("B1").Value) ' Inhalt von B1 lesen und Leerzeichen entfernen
+    
+    Select Case inhalt
+        Case "Completeness"
+            Call Makro1
+        Case "Description of Goods"
+            Call Makro2
+        Case Else
+            MsgBox "Die Tabelle passt nicht zum Makro.", vbExclamation, "Hinweis"
+    End Select
+End Sub
+
+
+Private Sub Makro1()
+    
+Application.ScreenUpdating = False
+'
+' FERRUM_1 Makro
+'
+
+
+' === 1. Spalte AE: Werte 1 ? 300, 0 ? 100 ===
+    With Columns("AE")
+        .Replace What:="1", Replacement:="300", LookAt:=xlWhole
+        .Replace What:="0", Replacement:="100", LookAt:=xlWhole
+    End With
+
+' === 2. Spalte V: EU-LÄNDER ===
+        Dim laenderCodes As Variant
+    Dim code As Variant
+
+    ' Liste der EU-Ländercodes
+    laenderCodes = Array("BE", "BG", "DK", "DE", "EE", "FI", "FR", "GR", "IR", _
+                         "IT", "HR", "LT", "LI", "LU", "MT", "NL", "AT", "PL", _
+                         "PT", "RO", "SE", "SK", "SI", "ES", "CZ", "HU", "CY")
+
+    ' Durchlaufe jeden Code und ersetze ihn durch "EU"
+    With Columns("V:V")
+        For Each code In laenderCodes
+            .Replace What:=code, Replacement:="EU", LookAt:=xlWhole, _
+                     SearchOrder:=xlByRows, MatchCase:=False, _
+                     SearchFormat:=False, ReplaceFormat:=False
+        Next code
+    End With
+
+' Spalte AF hilfsweise füllen
+    Range("H3").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AF3").Select
+    ActiveSheet.Paste
+
+'PRÄF CODE
+    Range("AF1").Select
+    ActiveCell.FormulaR1C1 = "CODE PREF"
+    Range("AF2").Select
+    Application.CutCopyMode = False
+    ActiveCell.FormulaR1C1 = _
+        "=IF(AND(RC[-10]=""CH"",RC[-1]=300),""N864"",IF(AND(RC[-10]=""EU"",RC[-1]=300),""U091"","" ""))"
+    Range("AF2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+
+' Spalte AG hilfsweise füllen
+    Range("H3").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AG3").Select
+    ActiveSheet.Paste
+
+'EA NR
+    Range("AP3").Value = "EA-NR. 1400"
+    Range("AP4").Value = "EA-NR. 9700"
+
+    Dim wert1 As String, wert2 As String
+    wert1 = Range("AP3").Value
+    wert2 = Range("AP4").Value
+
+    Dim auswahl As Variant
+    Dim gültig As Boolean
+    gültig = False
+
+    Do While Not gültig
+        auswahl = Application.InputBox( _
+            Prompt:="Bitte wähle den EA:" & vbCrLf & _
+                    " " & vbCrLf & _
+                    "1 - PACKAGING - " & wert1 & vbCrLf & _
+                    " " & vbCrLf & _
+                    "2 - PROCESS - " & wert2, _
+            Title:="Wertauswahl", Type:=1)
+
+        If auswahl = 1 Then
+            Range("AP2").Value = wert1
+            gültig = True
+        ElseIf auswahl = 2 Then
+            Range("AP2").Value = wert2
+            gültig = True
+        ElseIf auswahl = False Then ' Abbrechen
+            MsgBox "Vorgang abgebrochen.", vbInformation
+            Exit Sub
+        Else
+            MsgBox "Ungültige Eingabe. Bitte gib 1 oder 2 ein.", vbExclamation
+        End If
+    Loop
+
+    Range("AG1").Select
+    ActiveCell.FormulaR1C1 = "EA NR"
+    Range("AG2").Select
+    Application.CutCopyMode = False
+    ActiveCell.FormulaR1C1 = "=IF(RC[-2]=300, R2C42,"" "")"
+    Range("AG2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte AH hilfsweise füllen
+    Range("H3").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AH3").Select
+    ActiveSheet.Paste
+    
+'Präf-Land
+    Range("AH1").Select
+    ActiveCell.FormulaR1C1 = "Präf-Land"
+    Range("AH2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-2]="" "","" "",RC[-12])"
+    Range("AH2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte AI hilfsweise füllen
+    Range("H3").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AI3").Select
+    ActiveSheet.Paste
+    
+'Urspr-Land
+    Range("AI1").Select
+    ActiveCell.FormulaR1C1 = "Urspr-Land"
+    Range("AI2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-1]="" "",RC[-13],"" "")"
+    Range("AI2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte AJ hilfsweise füllen
+    Range("H3").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AJ3").Select
+    ActiveSheet.Paste
+    
+'Rechnung_Präf
+    Range("AJ1").Select
+    ActiveCell.FormulaR1C1 = "Rechnung_Präf"
+    Range("AJ2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-1]="" "",RC[-7],"" "")"
+    Range("AJ2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+
+' Spalte AK hilfsweise füllen
+    Range("H3").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AK3").Select
+    ActiveSheet.Paste
+    
+' Heute_Präf
+    Range("AK1").Select
+    ActiveCell.FormulaR1C1 = "Heute_Präf"
+    Range("AK2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-2]="" "",TODAY(),"""")"
+    Columns("AK:AK").Select
+    Selection.NumberFormat = "m/d/yyyy"
+    Range("AK2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+
+' Spalte AL hilfsweise füllen
+    Range("H3").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AL3").Select
+    ActiveSheet.Paste
+    
+'7HHF
+    Range("AL1").Select
+    ActiveCell.FormulaR1C1 = "7HHF"
+    Range("AL2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-2]="" "","" "",""7HHF"")"
+    Range("AL2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte AM hilfsweise füllen
+    Range("H3").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AM3").Select
+    ActiveSheet.Paste
+    
+'OHNE
+    Range("AM1").Select
+    ActiveCell.FormulaR1C1 = "OHNE"
+    Range("AM2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-3]="" "","""",""OHNE"")"
+    Range("AM2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte AN hilfsweise füllen
+    Range("H3").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AN3").Select
+    ActiveSheet.Paste
+
+' Heute
+    Range("AN1").Select
+    ActiveCell.FormulaR1C1 = "Heute"
+        Range("AN2").Select
+    ActiveCell.FormulaR1C1 = "=TODAY()"
+    Columns("AN:AN").Select
+    Selection.NumberFormat = "m/d/yyyy"
+    Range("AN2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+'FALLS WàHRUNG SFR DANN DURCH CHF ERSETZEN
+    Range("O2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Selection.Replace What:="SFR", Replacement:="CHF", LookAt:=xlWhole, _
+        SearchOrder:=xlByRows, MatchCase:=False, SearchFormat:=False, _
+        ReplaceFormat:=False
+        
+' Spalte AO hilfsweise füllen
+    Range("H3").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AO3").Select
+    ActiveSheet.Paste
+    
+' TN
+    Range("AO1").Select
+    ActiveCell.FormulaR1C1 = "TN"
+    Range("AO2").Select
+    ActiveCell.FormulaR1C1 = "=LEFT(RC[-25],6)"
+    Range("AO2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+Application.ScreenUpdating = True
+End Sub
+
+Private Sub Makro2()
+Application.ScreenUpdating = False
+'
+' FERRUM_2 Makro
+'
+
+' SPALTEN LÖSCHEN WENN ÜBERSCHRIFT
+
+   
+If StrComp(Trim(CleanString(ActiveSheet.Range("N1").Value)), _
+           "Region of Origin of Product", vbTextCompare) = 0 Then
+    ActiveSheet.Range("N:O").Delete
+End If
+
+
+' === 1. Spalte T: Werte 1 ? 300, 0 ? 100 ===
+    With Columns("T")
+        .Replace What:="1", Replacement:="300", LookAt:=xlWhole
+        .Replace What:="0", Replacement:="100", LookAt:=xlWhole
+    End With
+
+' === 2. Spalte M: EU-LÄNDER ===
+        Dim laenderCodes As Variant
+    Dim code As Variant
+
+    ' Liste der EU-Ländercodes
+    laenderCodes = Array("BE", "BG", "DK", "DE", "EE", "FI", "FR", "GR", "IR", _
+                         "IT", "HR", "LT", "LI", "LU", "MT", "NL", "AT", "PL", _
+                         "PT", "RO", "SE", "SK", "SI", "ES", "CZ", "HU", "CY")
+
+    ' Durchlaufe jeden Code und ersetze ihn durch "EU"
+    With Columns("M:M")
+        For Each code In laenderCodes
+            .Replace What:=code, Replacement:="EU", LookAt:=xlWhole, _
+                     SearchOrder:=xlByRows, MatchCase:=False, _
+                     SearchFormat:=False, ReplaceFormat:=False
+        Next code
+    End With
+
+' Spalte U hilfsweise füllen
+    Range("I3").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("U3").Select
+    ActiveSheet.Paste
+
+'PRÄF CODE
+    Range("U1").Select
+    ActiveCell.FormulaR1C1 = "CODE PREF"
+    Range("U2").Select
+    Application.CutCopyMode = False
+    ActiveCell.FormulaR1C1 = _
+        "=IF(AND(RC[-8]=""CH"",RC[-1]=300),""N864"",IF(AND(RC[-8]=""EU"",RC[-1]=300),""U091"","" ""))"
+    Range("U2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+
+' Spalte V hilfsweise füllen
+    Range("I3").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("V3").Select
+    ActiveSheet.Paste
+
+'EA NR
+    Range("AP3").Value = "EA-NR. 1400"
+    Range("AP4").Value = "EA-NR. 9700"
+
+    Dim wert1 As String, wert2 As String
+    wert1 = Range("AP3").Value
+    wert2 = Range("AP4").Value
+
+    Dim auswahl As Variant
+    Dim gültig As Boolean
+    gültig = False
+
+    Do While Not gültig
+        auswahl = Application.InputBox( _
+            Prompt:="Bitte wähle den EA:" & vbCrLf & _
+                    " " & vbCrLf & _
+                    "1 - PACKAGING - " & wert1 & vbCrLf & _
+                    " " & vbCrLf & _
+                    "2 - PROCESS - " & wert2, _
+            Title:="Wertauswahl", Type:=1)
+
+        If auswahl = 1 Then
+            Range("AP2").Value = wert1
+            gültig = True
+        ElseIf auswahl = 2 Then
+            Range("AP2").Value = wert2
+            gültig = True
+        ElseIf auswahl = False Then ' Abbrechen
+            MsgBox "Vorgang abgebrochen.", vbInformation
+            Exit Sub
+        Else
+            MsgBox "Ungültige Eingabe. Bitte gib 1 oder 2 ein.", vbExclamation
+        End If
+    Loop
+
+    Range("V1").Select
+    ActiveCell.FormulaR1C1 = "EA NR"
+    Range("V2").Select
+    Application.CutCopyMode = False
+    ActiveCell.FormulaR1C1 = "=IF(RC[-2]=300, R2C42,"" "")"
+    Range("V2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte W hilfsweise füllen
+    Range("I3").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("W3").Select
+    ActiveSheet.Paste
+    
+'Präf-Land
+    Range("W1").Select
+    ActiveCell.FormulaR1C1 = "Präf-Land"
+    Range("W2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-2]="" "","" "",RC[-12])"
+    Range("W2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte X hilfsweise füllen
+    Range("I3").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("X3").Select
+    ActiveSheet.Paste
+    
+'Urspr-Land
+    Range("X1").Select
+    ActiveCell.FormulaR1C1 = "Urspr-Land"
+    Range("X2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-1]="" "",RC[-11],"" "")"
+    Range("X2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte Y hilfsweise füllen
+    Range("I3").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("Y3").Select
+    ActiveSheet.Paste
+    
+'Rechnung_Präf
+    Range("Y1").Select
+    ActiveCell.FormulaR1C1 = "Rechnung_Präf"
+    Range("Y2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-1]="" "",RC[-7],"" "")"
+    Range("Y2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+
+' Spalte Z hilfsweise füllen
+    Range("I3").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("Z3").Select
+    ActiveSheet.Paste
+    
+' Heute_Präf
+    Range("Z1").Select
+    ActiveCell.FormulaR1C1 = "Heute_Präf"
+    Range("Z2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-2]="" "",TODAY(),"""")"
+    Columns("Z:Z").Select
+    Selection.NumberFormat = "m/d/yyyy"
+    Range("Z2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+
+' Spalte AA hilfsweise füllen
+    Range("I3").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AA3").Select
+    ActiveSheet.Paste
+    
+'7HHF
+    Range("AA1").Select
+    ActiveCell.FormulaR1C1 = "7HHF"
+    Range("AA2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-2]="" "","" "",""7HHF"")"
+    Range("AA2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte AB hilfsweise füllen
+    Range("I3").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AB3").Select
+    ActiveSheet.Paste
+    
+'OHNE
+    Range("AB1").Select
+    ActiveCell.FormulaR1C1 = "OHNE"
+    Range("AB2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-3]="" "","""",""OHNE"")"
+    Range("AB2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte AC hilfsweise füllen
+    Range("I3").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AC3").Select
+    ActiveSheet.Paste
+
+' Heute
+    Range("AC1").Select
+    ActiveCell.FormulaR1C1 = "Heute"
+        Range("AC2").Select
+    ActiveCell.FormulaR1C1 = "=TODAY()"
+    Columns("AC:AC").Select
+    Selection.NumberFormat = "m/d/yyyy"
+    Range("AC2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+'FALLS WàHRUNG SFR DANN DURCH CHF ERSETZEN
+    Range("K2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Selection.Replace What:="SFR", Replacement:="CHF", LookAt:=xlWhole, _
+        SearchOrder:=xlByRows, MatchCase:=False, SearchFormat:=False, _
+        ReplaceFormat:=False
+        
+' Spalte AD hilfsweise füllen
+    Range("I3").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AD3").Select
+    ActiveSheet.Paste
+    
+' TN
+    Range("AD1").Select
+    ActiveCell.FormulaR1C1 = "TN"
+    Range("AD2").Select
+    ActiveCell.FormulaR1C1 = "=LEFT(RC[-18],6)"
+    Range("AD2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+Application.ScreenUpdating = True
+End Sub
+
+Private Function CleanString(ByVal txt As String) As String
+    ' Entfernt nicht druckbare Zeichen und doppelte Leerzeichen
+    Dim i As Long
+    Dim result As String
+    
+    For i = 1 To Len(txt)
+        If Asc(Mid(txt, i, 1)) >= 32 Then
+            result = result & Mid(txt, i, 1)
+        End If
+    Next i
+    
+    ' Mehrere Leerzeichen auf eines reduzieren
+    result = Trim(Replace(result, Chr(160), " ")) ' geschützte Leerzeichen ersetzen
+    CleanString = WorksheetFunction.Trim(result)
+End Function
+
+
+Private Sub GOSSEN()
+    ' Code fÃ¼r GOSSEN
+Dim ws As Worksheet
+    Dim lastRow As Long
+    Dim laenderCodes As Variant
+    Dim code As Variant
+    
+    Set ws = ActiveSheet
+    Application.ScreenUpdating = False
+    
+    ' Letzte Zeile ermitteln (Spalte A)
+    lastRow = ws.Cells(ws.Rows.Count, "A").End(xlUp).Row
+    
+    ' === GESAMT LÖSCHEN: letzte Zeile entfernen ===
+    ws.Rows(lastRow).Delete
+    
+    ' === 300 UND 100 ersetzen in Spalte E ===
+    ws.Columns("E:E").Replace What:="Ja", Replacement:="300", LookAt:=xlWhole
+    ws.Columns("E:E").Replace What:="Nein", Replacement:="100", LookAt:=xlWhole
+    
+    ' === EU-LÄNDER in Spalte F ersetzen ===
+    laenderCodes = Array("BE", "BG", "DK", "DE", "EE", "FI", "FR", "GR", "IR", _
+                         "IT", "HR", "LT", "LI", "LU", "MT", "NL", "AT", "PL", _
+                         "PT", "RO", "SE", "SK", "SI", "ES", "CZ", "HU", "CY")
+    
+    With ws.Range("F2:F" & lastRow)
+        For Each code In laenderCodes
+            .Replace What:=code, Replacement:="EU", LookAt:=xlWhole
+        Next code
+    End With
+    
+    ' Spalte P: CODE PREF
+    ws.Range("P1").Value = "CODE PREF"
+    ws.Range("P2:P" & lastRow).FormulaR1C1 = _
+        "=IF(AND(RC[-10]=""CH"",RC[-11]=300),""N864"",IF(AND(RC[-10]=""EU"",RC[-11]=300),""U091"","" ""))"
+    
+    ' Spalte Q: EA NR
+    ws.Range("Q1").Value = "EA NR"
+    ws.Range("Q2:Q" & lastRow).FormulaR1C1 = "=IF(RC[-12]=300,""EA-NR. 7299"","" "")"
+    
+    ' Spalte R: Präf-Land
+    ws.Range("R1").Value = "Präf-Land"
+    ws.Range("R2:R" & lastRow).FormulaR1C1 = "=IF(RC[-2]="" "","" "",RC[-12])"
+    
+    ' Spalte S: Urspr-Land
+    ws.Range("S1").Value = "Urspr-Land"
+    ws.Range("S2:S" & lastRow).FormulaR1C1 = "=IF(RC[-1]="" "",RC[-13],"" "")"
+    
+    ' Spalte T: UE AUF RG
+    ws.Range("T1").Value = "UE AUF RG"
+    ws.Range("T2:T" & lastRow).FormulaR1C1 = "=IF(RC[-1]="" "",""UE AUF RG"","" "")"
+    
+    ' Spalte U: Heute_Präf
+    ws.Range("U1").Value = "Heute_Präf"
+    ws.Range("U2:U" & lastRow).FormulaR1C1 = "=IF(RC[-2]="" "",TODAY(),"""")"
+    ws.Range("U2:U" & lastRow).NumberFormat = "yyyy-mm-dd;@"
+    
+    ' Spalte V: 7HHF
+    ws.Range("V1").Value = "7HHF"
+    ws.Range("V2:V" & lastRow).FormulaR1C1 = "=IF(RC[-2]="" "","" "",""7HHF"")"
+    
+    ' Spalte W: OHNE
+    ws.Range("W1").Value = "OHNE"
+    ws.Range("W2:W" & lastRow).FormulaR1C1 = "=IF(RC[-3]="" "","""",""OHNE"")"
+    
+    Application.ScreenUpdating = True
+End Sub
+
+Private Sub KOMAX()
+    ' Code fÃ¼r KOMAX
+Dim ws As Worksheet
+    Dim lastRow As Long
+    Dim eingabe As Double
+    Dim rawInput As String
+    
+    Set ws = ActiveSheet
+    Application.ScreenUpdating = False
+    
+    ' Letzte Zeile ermitteln (Spalte AA)
+    lastRow = ws.Cells(ws.Rows.Count, "AA").End(xlUp).Row
+    
+    ' === 100 UND 300 ersetzen in Spalte W ===
+    With ws.Columns("W:W")
+        .Replace What:="1", Replacement:="300", LookAt:=xlWhole
+        .Replace What:="0", Replacement:="100", LookAt:=xlWhole
+        .Replace What:="1.0", Replacement:="300", LookAt:=xlWhole
+        .Replace What:="0.0", Replacement:="100", LookAt:=xlWhole
+    End With
+    
+    ' Spalte AB: Präf-Land
+    ws.Range("AB1").Value = "Präf-Land"
+    ws.Range("AB2:AB" & lastRow).FormulaR1C1 = _
+        "=IF(AND(RC[-5]=300,RC[-10]<=1),RC[-11],IF(AND(RC[-5]=300,RC[-10]=""yes""),""EU"","" ""))"
+    
+    ' Spalte AC: Urspr-Land
+    ws.Range("AC1").Value = "Urspr-Land"
+    ws.Range("AC2:AC" & lastRow).FormulaR1C1 = _
+        "=IF(AND(RC[-6]=100,RC[-11]=""yes""),""EU"",IF(AND(RC[-6]=100,RC[-11]=""""),RC[-12],""""))"
+    
+    ' Spalte AD: Code-Präf
+    ws.Range("AD1").Value = "Code-Präf"
+    ws.Range("AD2:AD" & lastRow).FormulaR1C1 = _
+        "=IF(RC[-2]=""CH"",""U048"",IF(RC[-2]=""EU"",""U091"",""""))"
+    
+    ' Spalte AE: EA-Nr.
+    ws.Range("AE1").Value = "EA-Nr."
+    ws.Range("AE2:AE" & lastRow).FormulaR1C1 = "=IF(RC[-8]=300,""EA-Nr. 7127"","""")"
+    
+    ' Spalte AF: UE AUF RG
+    ws.Range("AF1").Value = "UE AUF RG"
+    ws.Range("AF2:AF" & lastRow).FormulaR1C1 = "=IF(RC[-9]=300,""UE AUF RG"","""")"
+    
+    ' Spalte AG: Heute_Präf
+    ws.Range("AG1").Value = "Heute_Präf"
+    ws.Range("AG2:AG" & lastRow).FormulaR1C1 = "=IF(RC[-10]=300,TODAY(),"""")"
+    ws.Range("AG2:AG" & lastRow).NumberFormat = "m/d/yyyy"
+    
+    ' Spalte AH: 7HHF
+    ws.Range("AH1").Value = "7HHF"
+    ws.Range("AH2:AH" & lastRow).FormulaR1C1 = "=IF(RC[-11]=300,""7HHF"","""")"
+    
+    ' Spalte AI: OHNE
+    ws.Range("AI1").Value = "OHNE"
+    ws.Range("AI2:AI" & lastRow).FormulaR1C1 = "=IF(RC[-12]=300,""OHNE"","""")"
+    
+    ' Spalte AJ: Heute
+    ws.Range("AJ1").Value = "Heute"
+    ws.Range("AJ2:AJ" & lastRow).FormulaR1C1 = "=TODAY()"
+    ws.Range("AJ2:AJ" & lastRow).NumberFormat = "m/d/yyyy"
+    
+    
+   
+    lastRow = ws.Cells(ws.Rows.Count, "A").End(xlUp).Row
+    
+    ' Eingabe sicher verarbeiten
+    rawInput = InputBox("SUMME FRACHT + ZUSATZKOSTEN")
+    rawInput = Replace(rawInput, ",", ".") ' Komma durch Punkt ersetzen
+    eingabe = Val(rawInput) ' Val interpretiert Punkt als Dezimaltrennzeichen
+    
+    ' Spalte AK: BERECHNUNG + Eingabe
+    ws.Range("AK1").Value = "BERECHNUNG"
+    ws.Range("AK2").Value = eingabe
+    ws.Range("AK3").FormulaR1C1 = "=SUM(C[-17])"
+    
+    ' Spalte AL: ZUSATZKOSTEN anteilig
+    ws.Range("AL1").Value = "ZUSATZKOSTEN"
+    ws.Range("AL2:AL" & lastRow).FormulaR1C1 = "=RC[-18]/R3C37*R2C37"
+    ws.Range("AL2:AL" & lastRow).NumberFormat = "0.00"
+    
+    ' Spalte AM: Gesamtkosten
+    ws.Range("AM1").Value = "GESAMTKOSTEN"
+    ws.Range("AM2:AM" & lastRow).FormulaR1C1 = "=RC[-12]+RC[-1]"
+    
+    Application.ScreenUpdating = True
+End Sub
+
+Private Sub MUELLERMARTINI()
+    ' Code fÃ¼r MUELLERMARTINI
+Dim ws As Worksheet
+    Dim lastRow As Long
+    Dim laenderCodes As Variant
+    Dim code As Variant
+    
+    Set ws = ActiveSheet
+    Application.ScreenUpdating = False
+    
+    ' Letzte Zeile ermitteln (Spalte A)
+    lastRow = ws.Cells(ws.Rows.Count, "A").End(xlUp).Row
+    
+    ' === FORMELN ENTFERNEN (alle Zellen in Werte umwandeln) ===
+    ws.Range("A1", ws.Cells(lastRow, ws.Columns.Count).End(xlToLeft)).Value = _
+        ws.Range("A1", ws.Cells(lastRow, ws.Columns.Count).End(xlToLeft)).Value
+    
+    ' === EU-Länder ersetzen (mit Klammern) ===
+    laenderCodes = Array("(BE)", "(BG)", "(DK)", "(DE)", "(EE)", "(FI)", "(FR)", "(GR)", "(IR)", _
+                         "(IT)", "(HR)", "(LT)", "(LI)", "(LU)", "(MT)", "(NL)", "(AT)", "(PL)", _
+                         "(PT)", "(RO)", "(SE)", "(SK)", "(SI)", "(ES)", "(CZ)", "(HU)", "(CY)")
+    
+    With ws.Range("C2:C" & lastRow)
+        For Each code In laenderCodes
+            .Replace What:=code, Replacement:="(EU)", LookAt:=xlWhole
+        Next code
+    End With
+    
+    ' === EU-Länder ersetzen (mit Wildcards) ===
+    laenderCodes = Array("*BE*", "*BG*", "*DK*", "*DE*", "*EE*", "*FI*", "*FR*", "*GR*", "*IR*", _
+                         "*IT*", "*HR*", "*LT*", "*LI*", "*LU*", "*MT*", "*NL*", "*AT*", "*PL*", _
+                         "*PT*", "*RO*", "*SE*", "*SK*", "*SI*", "*ES*", "*CZ*", "*HU*", "*CY*")
+    
+    With ws.Range("C2:C" & lastRow)
+        For Each code In laenderCodes
+            .Replace What:=code, Replacement:="*EU*", LookAt:=xlWhole
+        Next code
+    End With
+    
+    ' === Punkte in Tarifnummer entfernen (Spalte A) ===
+    ws.Columns("A:A").Replace What:=".", Replacement:="", LookAt:=xlPart
+    
+    ' Spalte G: PRÄFERENZ
+    ws.Range("G1").Value = "PRÄFERENZ"
+    ws.Range("G2:G" & lastRow).FormulaR1C1 = _
+        "=IF(OR(ISNUMBER(SEARCH(""(EU)"",RC[-4])),ISNUMBER(SEARCH(""(CH)"",RC[-4]))),300,100)"
+    
+    ' Spalte H: PRÄFERENZLAND
+    ws.Range("H1").Value = "PRÄFERENZLAND"
+    ws.Range("H2:H" & lastRow).FormulaR1C1 = "=IF(RC[-1]=300,MID(RC[-5],2,2),"""")"
+    
+    ' Spalte I: URSPRUNGSLAND
+    ws.Range("I1").Value = "URSPRUNGSLAND"
+    ws.Range("I2:I" & lastRow).FormulaR1C1 = "=IF(RC[-2]=100,MID(RC[-6],2,2),"""")"
+    
+    ' Spalte J: Code-Präf
+    ws.Range("J1").Value = "Code-Präf"
+    ws.Range("J2:J" & lastRow).FormulaR1C1 = _
+        "=IF(RC[-2]=""CH"",""N864"",IF(RC[-2]=""EU"",""U091"",""""))"
+    
+    ' Spalte K: EA-Nr.
+    ws.Range("K1").Value = "EA-Nr."
+    ws.Range("K2:K" & lastRow).FormulaR1C1 = "=IF(RC[-4]=300,""EA-Nr. 7652"","""")"
+    
+    ' Spalte L: UE AUF RG
+    ws.Range("L1").Value = "UE AUF RG"
+    ws.Range("L2:L" & lastRow).FormulaR1C1 = "=IF(RC[-5]=300,""UE AUF RG"","""")"
+    
+    ' Spalte M: Heute_Präf
+    ws.Range("M1").Value = "Heute_Präf"
+    ws.Range("M2:M" & lastRow).FormulaR1C1 = "=IF(RC[-6]=300,TODAY(),"""")"
+    ws.Range("M2:M" & lastRow).NumberFormat = "m/d/yyyy"
+    
+    ' Spalte N: 7HHF
+    ws.Range("N1").Value = "7HHF"
+    ws.Range("N2:N" & lastRow).FormulaR1C1 = "=IF(RC[-7]=300,""7HHF"","""")"
+    
+    ' Spalte O: OHNE
+    ws.Range("O1").Value = "OHNE"
+    ws.Range("O2:O" & lastRow).FormulaR1C1 = "=IF(RC[-8]=300,""OHNE"","""")"
+    
+    Application.ScreenUpdating = True
+End Sub
+
+Private Sub STADLER()
+    ' Code fÃ¼r STADLER
+    Application.ScreenUpdating = False
+'
+' STADLER_Makro
+'
+
+' === Spalte V: EU-LÄNDER ===
+        Dim laenderCodes As Variant
+    Dim code As Variant
+
+    ' Liste der EU-Ländercodes
+    laenderCodes = Array("BE", "BG", "DK", "DE", "EE", "FI", "FR", "GR", "IR", _
+                         "IT", "HR", "LT", "LI", "LU", "MT", "NL", "AT", "PL", _
+                         "PT", "RO", "SE", "SK", "SI", "ES", "CZ", "HU", "CY")
+
+    ' Durchlaufe jeden Code und ersetze ihn durch "EU"
+    With Columns("K:K")
+        For Each code In laenderCodes
+            .Replace What:=code, Replacement:="EU", LookAt:=xlWhole, _
+                     SearchOrder:=xlByRows, MatchCase:=False, _
+                     SearchFormat:=False, ReplaceFormat:=False
+        Next code
+    End With
+        
+' 300 UND 100
+    Range("L2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Selection.Replace What:="no", Replacement:="100", LookAt:=xlPart, _
+        SearchOrder:=xlByRows, MatchCase:=False, SearchFormat:=False, _
+        ReplaceFormat:=False, FormulaVersion:=xlReplaceFormula2
+    Range("L2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Selection.Replace What:="yes", Replacement:="300", LookAt:=xlPart, _
+        SearchOrder:=xlByRows, MatchCase:=False, SearchFormat:=False, _
+        ReplaceFormat:=False, FormulaVersion:=xlReplaceFormula2
+
+' Spalte S hilfsweise füllen
+    Range("A2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("S2").Select
+    ActiveSheet.Paste
+
+'PRÄF CODE
+    Range("S1").Select
+    ActiveCell.FormulaR1C1 = "CODE PREF"
+    Range("S2").Select
+    Application.CutCopyMode = False
+    ActiveCell.FormulaR1C1 = "=IF(AND(RC[-8]=""CH"",RC[-7]=300),""N864"",IF(AND(RC[-8]=""EU"",RC[-7]=300),""U091"","" ""))"
+    Range("S2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+
+' Spalte T hilfsweise füllen
+    Range("A2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("T2").Select
+    ActiveSheet.Paste
+
+'EA NR
+    Range("T1").Select
+    ActiveCell.FormulaR1C1 = "EA NR"
+    Range("T2").Select
+    Application.CutCopyMode = False
+    ActiveCell.FormulaR1C1 = "=IF(RC[-9]=300, ""EA-NR. 0010"","" "")"
+    Range("T2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte U hilfsweise füllen
+    Range("A2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("U2").Select
+    ActiveSheet.Paste
+    
+'Präf-Land
+    Range("U1").Select
+    ActiveCell.FormulaR1C1 = "Präf-Land"
+    Range("U2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-2]="" "","" "",RC[-9])"
+    Range("U2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte V hilfsweise füllen
+    Range("A2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("V2").Select
+    ActiveSheet.Paste
+    
+'Urspr-Land
+    Range("V1").Select
+    ActiveCell.FormulaR1C1 = "Urspr-Land"
+    Range("V2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-3]="" "",RC[-11],"" "")"
+    Range("V2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+ 'Spalte W hilfsweise füllen
+    Range("A2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("W2").Select
+    ActiveSheet.Paste
+    
+'RG-NR PRÄF
+    Range("W1").Select
+    ActiveCell.FormulaR1C1 = "RG-NR PRÄF"
+    Range("W2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-1]="" "",""UE AUF RG"","" "")"
+    Range("W2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+
+' Spalte X hilfsweise füllen
+    Range("A2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("X2").Select
+    ActiveSheet.Paste
+    
+' Heute_Präf
+    Range("X1").Select
+    ActiveCell.FormulaR1C1 = "Heute_Präf"
+    Range("X2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-2]="" "",TODAY(),"""")"
+    Selection.NumberFormat = "m/d/yyyy"
+    Range("X2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+
+' Spalte Y hilfsweise füllen
+    Range("A2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("Y2").Select
+    ActiveSheet.Paste
+    
+'7HHF
+    Range("Y1").Select
+    ActiveCell.FormulaR1C1 = "7HHF"
+    Range("Y2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-2]="" "","" "",""7HHF"")"
+    Range("Y2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte Z hilfsweise füllen
+    Range("A2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("Z2").Select
+    ActiveSheet.Paste
+    
+'OHNE
+    Range("Z1").Select
+    ActiveCell.FormulaR1C1 = "OHNE"
+    Range("Z2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-3]="" "","""",""OHNE"")"
+    Range("Z2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte AA hilfsweise füllen
+    Range("A2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AA2").Select
+    ActiveSheet.Paste
+
+' Heute
+    Range("AA1").Select
+    ActiveCell.FormulaR1C1 = "Heute"
+    Range("AA2").Select
+    ActiveCell.FormulaR1C1 = "=TODAY()"
+    Selection.NumberFormat = "m/d/yyyy"
+    Range("AA2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+        
+' Spalte AB hilfsweise füllen
+    Range("A2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AB2").Select
+    ActiveSheet.Paste
+    
+' TN
+    Range("AB1").Select
+    ActiveCell.FormulaR1C1 = "TN"
+    Range("AB2").Select
+    ActiveCell.FormulaR1C1 = "=LEFT(RC[-10],6)"
+    Range("AB2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+        
+'ÜBERSCHRIFT SPALTE BERECHNUNG
+    Range("AC1").Select
+    ActiveCell.FormulaR1C1 = "BERECHNUNG"
+    
+'ZUSATZKOSTEN EINGABE
+    Range("AC2").Select
+    Dim eingabe As String
+    eingabe = InputBox("SUMME FRACHT+ZUSATZKOSTEN")
+    Range("AC2").Value = eingabe
+    
+' KOMMA DURCH PUNKT
+    Range("AC2").Select
+    ActiveCell.Replace What:=",", Replacement:=".", LookAt:=xlPart, _
+        SearchOrder:=xlByRows, MatchCase:=False, SearchFormat:=False, _
+        ReplaceFormat:=False, FormulaVersion:=xlReplaceFormula2
+    Cells.Find(What:=",", After:=ActiveCell, LookIn:=xlFormulas2, LookAt:= _
+        xlPart, SearchOrder:=xlByRows, SearchDirection:=xlNext, MatchCase:=False _
+        , SearchFormat:=False).Activate
+
+'TOTAL BERECHNEN
+    Range("AC3").Select
+    ActiveCell.FormulaR1C1 = "=SUM(C[-16])"
+    
+' Spalte AD hilfsweise füllen
+    Range("A2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AD2").Select
+    ActiveSheet.Paste
+    
+' ZUSATZKOSTEN ANTEILIG
+    Range("AD1").Select
+    ActiveCell.FormulaR1C1 = "ZUSATZKOSTEN"
+    Range("AD2").Select
+    ActiveCell.FormulaR1C1 = "=SUM(RC[-17]/R3C29*R2C29)"
+    Range("AD2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    Selection.NumberFormat = "0.00"
+    
+' Spalte AE hilfsweise füllen
+    Range("A2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("AE2").Select
+    ActiveSheet.Paste
+    
+' PREISE MIT FRACHTKOSTEN
+    Range("AE1").Select
+    ActiveCell.FormulaR1C1 = "GESAMTKOSTEN"
+    Range("AE2").Select
+    Application.CutCopyMode = False
+    ActiveCell.FormulaR1C1 = "=RC[-24]+RC[-1]"
+    Range("AE2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+Application.ScreenUpdating = True
+End Sub
+
+Private Sub STRAUMANN()
+    ' Code fÃ¼r STRAUMANN
+    Application.ScreenUpdating = False
+'
+' STRAUMANN  Makro
+'
+
+' OBERE TABELLE LÖSCHEN
+    Range("A1").Select
+    Rows("1:4").Select
+    Selection.EntireRow.Delete
+    Range("A1").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Selection.EntireRow.Delete
+    Rows("1:4").Select
+    Selection.EntireRow.Delete
+
+' 300 UND 100
+    Columns("E:E").Select
+    Selection.Replace What:="Ja", Replacement:="300", LookAt:=xlWhole, _
+        SearchOrder:=xlByRows, MatchCase:=False, SearchFormat:=False, _
+        ReplaceFormat:=False
+    Selection.Replace What:="Nein", Replacement:="100", LookAt:=xlWhole, _
+        SearchOrder:=xlByRows, MatchCase:=False, SearchFormat:=False, _
+        ReplaceFormat:=False
+
+' EU LÄNDER
+
+    Dim laenderCodes As Variant
+    Dim code As Variant
+
+    ' Liste der EU-Ländercodes
+    laenderCodes = Array("BE", "BG", "DK", "DE", "EE", "FI", "FR", "GR", "IR", _
+                         "IT", "HR", "LT", "LI", "LU", "MT", "NL", "AT", "PL", _
+                         "PT", "RO", "SE", "SK", "SI", "ES", "CZ", "HU", "CY")
+
+    ' Durchlaufe jeden Code und ersetze ihn durch "EU"
+    With Columns("F:F")
+        For Each code In laenderCodes
+            .Replace What:=code, Replacement:="EU", LookAt:=xlWhole, _
+                     SearchOrder:=xlByRows, MatchCase:=False, _
+                     SearchFormat:=False, ReplaceFormat:=False
+        Next code
+    End With
+        
+' Spalte O hilfsweise füllen
+    Range("A2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("O2").Select
+    ActiveSheet.Paste
+
+'PRÄF CODE
+    Range("O1").Select
+    ActiveCell.FormulaR1C1 = "CODE PREF"
+    Range("O2").Select
+    Application.CutCopyMode = False
+    ActiveCell.FormulaR1C1 = _
+        "=IF(AND(RC[-9]=""CH"",RC[-10]=300),""N864"",IF(AND(RC[-9]=""EU"",RC[-10]=300),""U091"","" ""))"
+    Range("O2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+
+' Spalte P hilfsweise füllen
+    Range("A2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("P2").Select
+    ActiveSheet.Paste
+
+'EA NR
+    Range("P1").Select
+    ActiveCell.FormulaR1C1 = "EA NR"
+    Range("P2").Select
+    Application.CutCopyMode = False
+    ActiveCell.FormulaR1C1 = "=IF(RC[-11]=300, ""EA-NR. 7549"","" "")"
+    Range("P2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte Q hilfsweise füllen
+    Range("A2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("Q2").Select
+    ActiveSheet.Paste
+    
+'Präf-Land
+    Range("Q1").Select
+    ActiveCell.FormulaR1C1 = "Präf-Land"
+    Range("Q2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-2]="" "","" "",RC[-11])"
+    Range("Q2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte R hilfsweise füllen
+    Range("A2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("R2").Select
+    ActiveSheet.Paste
+    
+'Urspr-Land
+    Range("R1").Select
+    ActiveCell.FormulaR1C1 = "Urspr-Land"
+    Range("R2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-1]="" "",RC[-12],"" "")"
+    Range("R2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte S hilfsweise füllen
+    Range("A2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("S2").Select
+    ActiveSheet.Paste
+    
+'UE AUF RG
+    Range("S1").Select
+    ActiveCell.FormulaR1C1 = "UE AUF RG"
+    Range("S2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-1]="" "",""UE AUF RG"","" "")"
+    Range("S2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+
+' Spalte T hilfsweise füllen
+    Range("A2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("T2").Select
+    ActiveSheet.Paste
+    
+' Heute_Präf
+
+    With ActiveSheet
+        .Range("T1").Value = "Heute_Präf"
+        .Range("T2").Formula = "=IF(RC[-2]="" "",TODAY(),"""")"
+        .Columns("T").NumberFormat = "dd.mm.yyyy" ' Deutsches Datum
+        
+        Dim lastRow As Long
+        lastRow = .Cells(.Rows.Count, "A").End(xlUp).Row ' Annahme: Spalte A ist Datenbasis
+        
+        .Range("T2").AutoFill Destination:=.Range("T2:T" & lastRow)
+    End With
+
+
+' Spalte U hilfsweise füllen
+    Range("A2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("U2").Select
+    ActiveSheet.Paste
+    
+'7HHF
+    Range("U1").Select
+    ActiveCell.FormulaR1C1 = "7HHF"
+    Range("U2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-2]="" "","" "",""7HHF"")"
+    Range("U2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte V hilfsweise füllen
+    Range("A2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("V2").Select
+    ActiveSheet.Paste
+    
+'OHNE
+    Range("V1").Select
+    ActiveCell.FormulaR1C1 = "OHNE"
+    Range("V2").Select
+    ActiveCell.FormulaR1C1 = "=IF(RC[-3]="" "","""",""OHNE"")"
+    Range("V2").Select
+    Selection.Copy
+    Range(Selection, Selection.End(xlDown)).Select
+    ActiveSheet.Paste
+    
+' Spalte W hilfsweise füllen
+    Range("A2").Select
+    Range(Selection, Selection.End(xlDown)).Select
+    Application.CutCopyMode = False
+    Selection.Copy
+    Range("W2").Select
+    ActiveSheet.Paste
+
+' Heute
+
+With ActiveSheet
+        .Range("W1").Value = "Heute"
+        .Range("W2").Formula = "=TODAY()"
+        .Columns("W").NumberFormat = "dd.mm.yyyy" ' Deutsches Format
+        
+        
+        lastRow = .Cells(.Rows.Count, "A").End(xlUp).Row
+        .Range("W2").AutoFill Destination:=.Range("W2:W" & lastRow)
+    End With
+
+    
+' Mindestgewicht
+    Dim Zelle As Range
+    Dim letzteZeile As Long
+    
+    ' Letzte Zeile in Spalte C mit Inhalt ermitteln
+    letzteZeile = Cells(Rows.Count, "C").End(xlUp).Row
+    
+    ' Schleife durch alle Zellen in Spalte C mit Inhalt
+    For Each Zelle In Range("C1:C" & letzteZeile)
+        If IsNumeric(Zelle.Value) And Not IsEmpty(Zelle.Value) Then
+            If Zelle.Value < 0.05 Then
+                Zelle.Value = 0.1
+            End If
+        End If
+    Next Zelle
+            
+Application.ScreenUpdating = True
+End Sub
+
+Private Sub LAND_SPEICHERN_STRAUMANN()
+' Code fÃ¼r LAND_SPEICHERN_STRAUMANN
+    Application.ScreenUpdating = False
+    
+    ' Kopiere aktuelle Auswahl in neues Blatt
+    Selection.Copy
+    Dim wsNew As Worksheet
+    Set wsNew = Sheets.Add(After:=ActiveSheet)
+    wsNew.Range("A2").PasteSpecial xlPasteValues
+    Application.CutCopyMode = False
+    
+    ' Spaltenüberschriften setzen
+    Dim headers As Variant
+    headers = Array("MwSt-Nr.", "Zolltarifnummer", "Netto", "Brutto", "Präferenz", "Ursprung", _
+                    "Zusatzmenge", "Einheit", "Warenwert", "Währung", "Fracht", "Verpackung", _
+                    "Treibstoffzuschlag", "Gesamttotal", "CODE PREF", "EA NR", "Präf-Land", _
+                    "Urspr-Land", "UE AUF RG", "Heute_Präf", "7HHF", "OHNE", "Heute", _
+                    "BERECHNUNG", "FRACHTKOSTEN", "GESAMTKOSTEN")
+    
+    Dim i As Long
+    For i = LBound(headers) To UBound(headers)
+        wsNew.Cells(1, i + 1).Value = headers(i)
+    Next i
+    
+    Range("W:W,T:T").Select
+    Range("T1").Activate
+    Selection.NumberFormat = "m/d/yyyy"
+    
+    ' Frachtkosten abfragen
+    Dim eingabe As Double
+    eingabe = Val(Replace(InputBox("Bitte geben Sie die Frachtkosten ein"), ",", "."))
+    wsNew.Range("X2").Value = eingabe
+    
+    ' Gesamtsumme berechnen
+    wsNew.Range("X3").FormulaR1C1 = "=SUM(C[-21])"
+    
+    ' Hilfsspalten füllen
+    Dim lastRow As Long
+    lastRow = wsNew.Cells(wsNew.Rows.Count, "A").End(xlUp).Row
+    
+    wsNew.Range("Y3:Y" & lastRow).Value = wsNew.Range("A3:A" & lastRow).Value
+    wsNew.Range("Z3:Z" & lastRow).Value = wsNew.Range("A3:A" & lastRow).Value
+    
+    ' Frachtkosten anteilig berechnen
+    wsNew.Range("Y2").FormulaR1C1 = "=RC[-22]/R3C24*R2C24"
+    wsNew.Range("Y2").AutoFill Destination:=wsNew.Range("Y2:Y" & lastRow)
+    wsNew.Range("Y2:Y" & lastRow).NumberFormat = "0.00"
+    
+    ' Preise inkl. Frachtkosten
+    wsNew.Range("Z2").FormulaR1C1 = "=RC[-12]+RC[-1]"
+    wsNew.Range("Z2").AutoFill Destination:=wsNew.Range("Z2:Z" & lastRow)
+    
+    ' Speichern
+    Dim WBName As String
+    WBName = Trim(wsNew.Range("A2").Value)
+    If WBName = "" Then WBName = "Export_" & Format(Now, "yyyymmdd_hhmmss")
+    
+    wsNew.Copy
+    ActiveWorkbook.SaveAs Filename:=WBName & ".xlsx", FileFormat:=xlOpenXMLWorkbook
+    ActiveWorkbook.Close
+    
+    Application.ScreenUpdating = True
+End Sub

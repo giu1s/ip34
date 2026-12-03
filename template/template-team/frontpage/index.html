@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<!-- https://www.w3schools.com/howto/howto_html_include.asp -->
+<head>
+    <script>
+        function includeHTML() {
+            var z, i, elmnt, file, xhttp;
+            /* Loop through a collection of all HTML elements: */
+            z = document.getElementsByTagName("*");
+            for (i = 0; i < z.length; i++) {
+                elmnt = z[i];
+                /*search for elements with a certain atrribute:*/
+                file = elmnt.getAttribute("w3-include-html");
+                if (file) {
+                    /* Make an HTTP request using the attribute value as the file name: */
+                    xhttp = new XMLHttpRequest();
+                    xhttp.onreadystatechange = function() {
+                        if (this.readyState == 4) {
+                            if (this.status == 200) {
+                                elmnt.innerHTML = this.responseText;
+                            }
+                            if (this.status == 404) {
+                                elmnt.innerHTML = "Page not found.";
+                            }
+                            /* Remove the attribute, and call this function once more: */
+                            elmnt.removeAttribute("w3-include-html");
+                            includeHTML();
+                        }
+                    }
+                    xhttp.open("GET", file, true);
+                    xhttp.send();
+                    /* Exit the function: */
+                    return;
+                }
+            }
+        }
+    </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FHNW - Undergraduate Student Projects</title>
+    <link href="https://web0.fhnw.ch/ht/informatik/css/style.css" type="text/css" rel="stylesheet" media="screen">
+    <script src="https://web0.fhnw.ch/ht/informatik/js/main.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="row">
+                <div class="col s12 offset-m1 m10 offset-l2 l8">
+                    <a href="https://www.fhnw.ch/de/studium/informatik" class="hsi">
+                        <picture>
+                            <source media="(min-width: 600px)" srcset="https://web0.fhnw.ch/ht/informatik/images/fhnw_hsi_en.svg" alt="HSI">
+                            <img src="https://web0.fhnw.ch/ht/informatik/images/fhnw_hsi_small.svg" alt="HSI">
+                        </picture>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main id="content">
+        <div class="container">
+            <div class="row">
+                <div class="col s12 offset-m1 m10 offset-l2 l8">
+                    <!--TODO adjust Title-->
+                    <h1>Student Team Projects P3/4<br>
+                        Completion winter 2026 - working students</h1>
+
+                    <h3>Collaborate with students on real-world projects</h3>
+                    <p>All our student projects are developed in close collaboration with business partners who act as customers, ensuring practical and impactful results.</p>
+                    <p>The projects span two semesters and are carried out by motivated second-year students eager to gain hands-on project experience. Each team consists of 5-8 members, amounting to an overall project workload of approximately 1800 hours.</p>
+                    <p>Following an agile, iterative approach, the teams engage in regular customer interactions to ensure the product aligns with business needs. Our business partners play a vital role by providing domain expertise, helping to prioritize tasks, and focusing on value generation throughout the process.</p>
+                    <p>The teams are guided by experienced teaching staff from the School of Computer Science, and additional expertise is available from specialists within our institutes to address any specific challenges.</p>
+                    <p>If you are interested in becoming a project partner and shaping the next generation of talent, please contact us at: <a href="mailto:projekte.sgi.technik@fhnw.ch">projekte.sgi.technik@fhnw.ch</a>.</p>
+                    <p>Let’s turn ideas into reality—together!</p>
+                </div>
+            </div>
+            <div class="row overview">
+                <div class="col s12 m6 l4">
+                    <a href="idplogistics/index.html">
+                        <img src="idplogistics/frontpage/image-960x720.jpg" class="responsive" alt="IP34 Project">
+                        <h4 w3-include-html="idplogistics/frontpage/project-title.txt"></h4>
+                        <p w3-include-html="idplogistics/frontpage/teaser.txt"></p>
+                    </a>
+                </div>
+                <div class="col s12 m6 l4">
+                    <a href="infectivecontinents/index.html">
+                        <img src="infectivecontinents/frontpage/image-960x720.jpg" class="responsive" alt="IP34 Project">
+                        <h4 w3-include-html="infectivecontinents/frontpage/project-title.txt"></h4>
+                        <p w3-include-html="infectivecontinents/frontpage/teaser.txt"></p>
+                    </a>
+                </div>
+                <div class="col s12 m6 l4">
+                    <a href="minibooks/index.html">
+                        <img src="minibooks/frontpage/image-960x720.jpg" class="responsive" alt="IP34 Project">
+                        <h4 w3-include-html="minibooks/frontpage/project-title.txt"></h4>
+                        <p w3-include-html="minibooks/frontpage/teaser.txt"></p>
+                    </a>
+                </div>
+                <div class="col s12 m6 l4">
+                    <a href="emergencydispatch/index.html">
+                        <img src="emergencydispatch/frontpage/image-960x720.jpg" class="responsive" alt="IP34 Project">
+                        <h4 w3-include-html="emergencydispatch/frontpage/project-title.txt"></h4>
+                        <p w3-include-html="emergencydispatch/frontpage/teaser.txt"></p>
+                    </a>
+                </div>
+                <div class="col s12 m6 l4">
+                    <a href="fhnwfinder/index.html">
+                        <img src="fhnwfinder/frontpage/image-960x720.jpg" class="responsive" alt="IP34 Project">
+                        <h4 w3-include-html="fhnwfinder/frontpage/project-title.txt"></h4>
+                        <p w3-include-html="fhnwfinder/frontpage/teaser.txt"></p>
+                    </a>
+                </div>
+                <div class="col s12 m6 l4">
+                    <a href="optimizedcloud/index.html">
+                        <img src="optimizedcloud/frontpage/image-960x720.jpg" class="responsive" alt="IP34 Project">
+                        <h4 w3-include-html="optimizedcloud/frontpage/project-title.txt"></h4>
+                        <p w3-include-html="optimizedcloud/frontpage/teaser.txt"></p>
+                    </a>
+                </div>
+                <div class="col s12 m6 l4">
+                    <a href="customersupport/index.html">
+                        <img src="customersupport/frontpage/image-960x720.jpg" class="responsive" alt="IP34 Project">
+                        <h4 w3-include-html="customersupport/frontpage/project-title.txt"></h4>
+                        <p w3-include-html="customersupport/frontpage/teaser.txt"></p>
+                    </a>
+                </div>
+				<div class="col s12 m6 l4">
+                    <a href="path2wisdom/index.html">
+                        <img src="path2wisdom/frontpage/image-960x720.jpg" class="responsive" alt="IP34 Project">
+                        <h4 w3-include-html="path2wisdom/frontpage/project-title.txt"></h4>
+                        <p w3-include-html="path2wisdom/frontpage/teaser.txt"></p>
+                    </a>
+                </div>
+				<div class="col s12 m6 l4">
+                    <a href="systemconfigurator/index.html">
+                        <img src="systemconfigurator/frontpage/image-960x720.jpg" class="responsive" alt="IP34 Project">
+                        <h4 w3-include-html="systemconfigurator/frontpage/project-title.txt"></h4>
+                        <p w3-include-html="systemconfigurator/frontpage/teaser.txt"></p>
+                    </a>
+                </div>
+            </div><!-- end row -->
+        </div>
+    </main>
+    <script>
+        includeHTML();
+    </script>
+    <footer class="black">
+        <div class="container">
+            <div class="row">
+                <div class="col s12 offset-m1 m10 offset-l2 l8">
+                    <h4><img src="https://web0.fhnw.ch/ht/informatik/images/arrow-left-long-solid.svg" alt="arrow"> <a href="https://web0.fhnw.ch/ht/informatik/ip34/">All IP34 Projects</a></h4>
+                </div>
+            </div><!-- end row -->
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customs Support</title>
+    <link href="https://web0.fhnw.ch/ht/informatik/css/style.css" type="text/css" rel="stylesheet" media="screen">
+    <script src="https://web0.fhnw.ch/ht/informatik/js/main.js"></script>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="row">
+                <div class="col s12 offset-m1 m10 offset-l2 l8">
+                    <a href="https://www.fhnw.ch/de/studium/informatik" class="hsi">
+                        <picture>
+                            <source media="(min-width: 600px)" srcset="https://web0.fhnw.ch/ht/informatik/images/fhnw_hsi_en.svg">
+                            <img src="https://web0.fhnw.ch/ht/informatik/images/fhnw_hsi_small.svg" alt="HSI">
+                        </picture>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main id="content">
+        <div class="container">
+            <div class="row">
+                <div class="col s12 offset-m1 m10 offset-l2 l8">
+                    <h1>Customs Support</h1>
+                    <h2>From supplier invoice to customs declaration – Customs Support takes the manual work out of preparing import documents, making the process faster, easier and more reliable.</h2>
+                    <p><img src="images/workflow.gif" class="responsive" width="800" height="533" alt="Animated overview of the four steps: mapping the fields of a supplier on a sample invoice, uploading a PDF invoice, reviewing the extracted values and downloading the CSV file for SCOPE"><br>From supplier invoice to CSV file in four steps.</p>
+                    <h3>Initial Situation</h3>
+                    <p>C.L. Contract Logistik AG (CLAG) prepares customs declarations for goods that arrive with supplier invoices. These invoices are PDF documents, and every supplier uses a different layout. The employees responsible for preparing customs declarations (declarants) therefore had to read each invoice and type the data into SCOPE, the customs declaration system, by hand. This process is time-consuming and prone to errors, and it ties up declarants with repetitive work.</p>
+                    <h3>Project Goal</h3>
+                    <p>The team aimed to build a web application that extracts the relevant data from invoices automatically and exports it as a CSV file that SCOPE accepts. Declarants can review and correct every extracted value before the export. The application also had to be installed on CLAG's own infrastructure and handed over with complete documentation, so that the company could operate and maintain it independently.</p>
+                    <p><strong>«Process declarations like champions.»</strong> This was our vision: declarants should be able to handle large volumes of invoices quickly and confidently.</p>
+                </div>
+            </div>
+        </div>
+        <section class="grey-3">
+            <div class="container">
+                <div class="row">
+                    <div class="col s12 m6">
+                        <div class="materialboxed-wrap">
+                            <img src="images/screenshot-1.png" class="responsive materialboxed hoverable" alt="Template creation: fields are mapped onto a sample invoice">
+                            <p class="caption">Template creation: the fields of a supplier are marked on a sample invoice.</p>
+                        </div>
+                    </div>
+                    <div class="col s12 m6">
+                        <div class="materialboxed-wrap">
+                            <img src="images/screenshot-2.png" class="responsive materialboxed hoverable" alt="PDF upload with a drag-and-drop area for invoices">
+                            <p class="caption">Upload: PDF invoices are dropped into the upload area.</p>
+                        </div>
+                    </div>
+                    <div class="col s12 m6">
+                        <div class="materialboxed-wrap">
+                            <img src="images/screenshot-3.png" class="responsive materialboxed hoverable" alt="Validation and review: extracted values with their parsing accuracy next to the original invoice">
+                            <p class="caption">Review: extracted values next to the original invoice.</p>
+                        </div>
+                    </div>
+                    <div class="col s12 m6">
+                        <div class="materialboxed-wrap">
+                            <img src="images/screenshot-4.png" class="responsive materialboxed hoverable" alt="Download of the validated CSV file for SCOPE">
+                            <p class="caption">Export: the validated CSV file for SCOPE.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="container">
+            <div class="row">
+                <div class="col s12 offset-m1 m10 offset-l2 l8">
+                    <h3>Developed Solution and its Benefit</h3>
+                    <p>Declarants upload a supplier invoice and select the template of that supplier. The application reads the invoice, picks out the relevant data and shows it next to the original document. Values that look uncertain are highlighted, so the declarant knows where to look first. After a short review, the declarant exports a CSV file that can be imported directly into SCOPE.</p>
+                    <p>For declarants, this means:</p>
+                    <ul class="nobullet">
+                        <li>no more retyping of invoice data, which saves a lot of time</li>
+                        <li>fewer mistakes, because every invoice is processed with the same rules</li>
+                        <li>a hint which extracted values are reliable and which need a closer look</li>
+                        <li>every value can be corrected before the export</li>
+                        <li>customs rules and cost calculations are applied automatically</li>
+                    </ul>
+                    <p>The application is easy to expand: a new supplier only needs a new template, and the software does not have to change.</p>
+                    <p>Declarants spend less time on data entry, and every invoice is processed in the same way.</p>
+                    <p>The solution also includes an automated build and deployment pipeline and complete documentation, allowing CLAG to operate and maintain the application independently.</p>
+                    <blockquote><strong>Testimonial</strong><br>
+                        «The team understood our process and built a tool that makes our daily work easier.»<br>
+            <i>Patrick Cali, Managing Director, CLAG</i>
+                    </blockquote>
+                    <h3>Key terms</h3>
+                    <ul class="keyterms">
+                        <li><span>Frontend</span>React, TypeScript, Vite</li>
+                        <li><span>Backend</span>Python, FastAPI, SQLModel</li>
+                        <li><span>PDF processing</span>pdfplumber</li>
+                        <li><span>Database</span>SQLite, Alembic (migrations)</li>
+                        <li><span>Testing</span>Vitest, Testing Library, Playwright (end-to-end), Pytest</li>
+                        <li><span>Code quality</span>ESLint, Prettier, Ruff</li>
+                        <li><span>Deployment</span>Docker, GitLab CI/CD, Portainer</li>
+                        <li><span>Dependency updates</span>Renovate</li>
+                    </ul>
+                    <h3>Customer</h3>
+                    <p><img src="images/clag-logo-neutral.svg" width="242" height="51" alt="CLAG logo" class="responsive"></p>
+                    <p><strong>CLAG</strong><br>
+                        Fabian Rabe, Patrick Cali<br>
+                        Birsstrasse 320<br>
+                        4052 Basel<br>
+                        <a href="https://www.clag.ch/">https://www.clag.ch/</a>
+                    </p>
+                    <h3>Team</h3>
+                    <p><picture><source media="(max-width: 600px)" srcset="images/team-customssupport-small.jpg"><img src="images/team-customssupport.jpg" width="1000" height="558" alt="Illustration of the five team members standing together in a park" class="responsive"></picture></p>
+                    <p><strong>Team</strong><br>
+                        Giulia Ferraina, Samuel Will, Raphael Amhof, Jérôme Viel, Marcel Ruch<br>
+                        <strong>Coaches</strong><br> Sonja Hof, Valerie Safai, Nitish Patkar, Norbert Seyff, Gabriela von Wyl
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="black">
+        <div class="container">
+            <div class="row">
+                <div class="col s12 offset-m1 m10 offset-l2 l8">
+                    <h4><img src="https://web0.fhnw.ch/ht/informatik/images/arrow-left-long-solid.svg" alt="arrow"> <a href="../index.html">IP34 Project overview</a></h4>
+                    <p>If you are interested in becoming a customer please contact <a href="mailto:projekte.sgi.technik@fhnw.ch">projekte.sgi.technik@fhnw.ch</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
